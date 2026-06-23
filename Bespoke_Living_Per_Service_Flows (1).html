@@ -1,0 +1,449 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bespoke Living · Full App Flow</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alice&family=Open+Sans:wght@400;500;600;700&display=swap');
+  :root{
+    --bg:#EDEAE3;--paper:#FAF8F4;--white:#FFFFFF;--gold:#7F7552;--gold-deep:#665E41;
+    --gold-soft:#EFEBE0;--ink:#1A1A1A;--muted:#7F7F7F;--line:#E7E2D6;--blush:#FDE3E4;
+    --sage:#8BB385;--navy:#7F7552;--navy-deep:#665E41;--cream:#FBF8F1;
+    --shadow:0 18px 40px rgba(40,36,24,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);
+       -webkit-font-smoothing:antialiased;padding:48px 30px 80px}
+  .wrap{max-width:1560px;margin:0 auto}
+  .board-head{border-bottom:1px solid #D8D2C4;padding-bottom:22px;margin-bottom:6px}
+  .board-head .eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+  .board-head h1{font-family:'Alice',serif;font-size:42px;font-weight:400;line-height:1.02}
+  .board-head h1 span{color:var(--gold)}
+  .board-head .note{max-width:760px;font-size:12.5px;line-height:1.7;color:#5b574c;margin-top:14px}
+  .board-head .note b{color:var(--ink);font-weight:600}
+  .swatches{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .sw{display:flex;align-items:center;gap:8px;font-size:11px;color:#5b574c}
+  .sw i{width:16px;height:16px;border-radius:5px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+
+  .part{margin-top:64px}
+  .part-h{font-family:'Alice',serif;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .part-t{font-family:'Alice',serif;font-size:26px;font-weight:400;border-bottom:1px solid #DCD6C8;padding-bottom:16px;margin-bottom:10px}
+
+  .row{display:flex;align-items:flex-start;gap:32px;margin:34px 0 0}
+  .row-label{flex:0 0 140px;padding-top:14px}
+  .row-label .t{font-family:'Alice',serif;font-size:19px;font-weight:400;line-height:1.2}
+  .row-label .d{font-size:11px;color:#6a6557;line-height:1.6;margin-top:9px}
+  .frames{display:flex;flex-wrap:nowrap;gap:22px;flex:1;overflow-x:auto;overflow-y:hidden;padding-bottom:12px}
+
+  .phone{width:262px;height:636px;flex:0 0 262px;background:var(--white);border-radius:34px;box-shadow:var(--shadow);
+         position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid #efece4}
+  .phone .cap{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;
+              justify-content:space-between;padding:0 20px;font-size:10px;color:var(--ink);z-index:5;font-weight:600}
+  .phone .cap .dots{display:flex;gap:3px}
+  .phone .cap .dots i{width:4px;height:4px;border-radius:50%;background:var(--ink);display:inline-block;opacity:.5}
+  .frame-cap{font-size:11px;color:#8a8576;margin:0 0 9px 4px;font-weight:600}
+  .body{flex:1;overflow:hidden;display:flex;flex-direction:column;padding-top:30px}
+
+  .ghead{background:var(--gold);color:#fff;padding:18px 20px 20px;border-radius:0 0 26px 26px;position:relative;flex:0 0 auto}
+  .ghead::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .ghead .back{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
+  .ghead .back svg{width:15px;height:15px}
+  .ghead .sub{font-size:10px;opacity:.82;margin-top:5px;line-height:1.5;max-width:200px}
+  .ghead.greet .hi{font-size:11px;opacity:.85}
+  .ghead.greet .name{font-family:'Alice',serif;font-size:23px;margin-top:3px}
+  .ghead .avatar{position:absolute;right:18px;top:18px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+  .ghead .avatar svg{width:18px;height:18px;color:#fff}
+
+  .scroll{flex:1;overflow:hidden;padding:15px 17px}
+
+  .shortcut{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:13px;margin-bottom:10px;background:var(--white)}
+  .shortcut.on{background:var(--gold-soft);border-color:#d8d0bb}
+  .shortcut .ic{width:32px;height:32px;border-radius:9px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--gold);flex:0 0 32px}
+  .shortcut .ic svg{width:18px;height:18px}
+  .shortcut .lbl{font-size:12.5px;font-weight:600}
+  .shortcut .chev{margin-left:auto;color:#cfc8b6}
+  .shortcut .chev svg{width:15px;height:15px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .tile{border:1px solid var(--line);border-radius:15px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;background:var(--white);min-height:96px;justify-content:center}
+  .tile.on{background:var(--gold);border-color:var(--gold)}
+  .tile.on .tic,.tile.on .tlbl{color:#fff}
+  .tile .tic{color:var(--gold)}
+  .tile .tic svg{width:27px;height:27px}
+  .tile .tlbl{font-size:10.5px;font-weight:600;line-height:1.25}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin-bottom:10px}
+  .sec-h{font-family:'Alice',serif;font-size:14px;color:var(--gold);margin-bottom:6px}
+  .about{font-size:10.5px;line-height:1.6;color:#3a3730}
+  .scope li{list-style:none;display:flex;gap:8px;font-size:10px;line-height:1.4;color:#3a3730;padding:3.5px 0;align-items:flex-start}
+  .scope li svg{width:13px;height:13px;color:var(--sage);flex:0 0 13px;margin-top:1px}
+  .price{display:flex;justify-content:space-between;align-items:center;padding:9px 2px 2px;font-size:11px}
+  .price .k{color:var(--muted)}
+  .pill{background:var(--blush);color:#9a4d52;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:18px}
+
+  .cta{margin:12px 17px 0;background:var(--navy);color:#fff;text-align:center;padding:12px;border-radius:22px;font-weight:700;font-size:12.5px;flex:0 0 auto;position:relative;z-index:1}
+  .cta.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);margin-top:9px}
+
+  /* forms */
+  .field{margin-bottom:11px}
+  .field label{font-size:10px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;letter-spacing:.02em}
+  .input{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--white)}
+  .input svg{width:15px;height:15px;color:var(--gold)}
+  .input span{font-size:11.5px;color:#9c968a}
+  .formtitle{font-family:'Alice',serif;font-size:20px;margin:2px 0 4px}
+  .formsub{font-size:10.5px;color:var(--muted);line-height:1.5;margin-bottom:16px}
+  .altline{text-align:center;font-size:10.5px;color:var(--muted);margin-top:13px}
+  .altline b{color:var(--gold);font-weight:700}
+  .otp{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}
+  .otp i{width:46px;height:54px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Alice',serif;font-size:22px;color:var(--ink);background:var(--white)}
+  .otp i.f{border-color:var(--gold);background:var(--gold-soft)}
+
+  /* chips / options */
+  .opt-h{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 7px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:7px 13px;color:#4a463c}
+  .chip.on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
+  .stepper{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+  .stepper .sv{font-weight:700;font-size:13px}
+  .stepper button{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);background:none;font-size:15px;line-height:1}
+  .addon{display:flex;align-items:center;gap:9px;font-size:11px;padding:7px 0;color:#3a3730}
+  .box{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line);flex:0 0 16px;display:flex;align-items:center;justify-content:center}
+  .box.on{background:var(--sage);border-color:var(--sage)}
+  .box.on svg{width:11px;height:11px;color:#fff}
+
+  /* review / summary */
+  .srow{display:flex;justify-content:space-between;font-size:11px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .srow .k{color:var(--muted)}
+  .srow .v{font-weight:600;text-align:right;max-width:140px}
+  .total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px}
+  .total .k{font-size:11px;color:var(--muted)}
+  .total .v{font-family:'Alice',serif;font-size:19px;color:var(--ink)}
+
+  /* address / map */
+  .map{height:120px;border-radius:14px;background:
+       linear-gradient(0deg,rgba(127,117,82,.05),rgba(127,117,82,.05)),
+       repeating-linear-gradient(0deg,#efece4 0 14px,#f6f3ec 14px 28px),
+       repeating-linear-gradient(90deg,#efece4 0 14px,#f6f3ec 14px 28px);
+       border:1px solid var(--line);position:relative;margin-bottom:12px}
+  .map .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);color:var(--gold)}
+  .map .pin svg{width:26px;height:26px}
+  .addr-card{display:flex;gap:11px;border:1px solid var(--line);border-radius:13px;padding:12px;align-items:flex-start}
+  .addr-card .ic{color:var(--gold);flex:0 0 auto}.addr-card .ic svg{width:18px;height:18px}
+  .addr-card .t{font-size:12px;font-weight:700}
+  .addr-card .d{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+
+  /* payment */
+  .pm{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px}
+  .pm.on{border-color:var(--gold);background:var(--gold-soft)}
+  .pm .ic{color:var(--gold)}.pm .ic svg{width:18px;height:18px}
+  .pm .t{font-size:11.5px;font-weight:600}
+  .pm .r{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line)}
+  .pm.on .r{border-color:var(--gold);background:var(--gold);box-shadow:inset 0 0 0 3px #fff}
+  .paynote{font-size:10.5px;color:var(--muted);line-height:1.6;margin:11px 2px 0;position:relative;z-index:1}
+
+  /* status tracker */
+  .track{padding-left:6px}
+  .tstep{display:flex;gap:12px;position:relative;padding-bottom:16px}
+  .tstep:last-child{padding-bottom:0}
+  .tstep .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:0 0 18px;z-index:2;display:flex;align-items:center;justify-content:center}
+  .tstep .dot svg{width:10px;height:10px;color:#fff}
+  .tstep.done .dot{background:var(--sage);border-color:var(--sage)}
+  .tstep.now .dot{background:var(--gold);border-color:var(--gold)}
+  .tstep::before{content:"";position:absolute;left:8px;top:18px;bottom:0;width:2px;background:var(--line)}
+  .tstep:last-child::before{display:none}
+  .tstep.done::before{background:var(--sage)}
+  .tstep .tl{font-size:11.5px;font-weight:600}
+  .tstep .ts{font-size:10px;color:var(--muted);margin-top:2px}
+  .tstep.pending .tl{color:#b7b1a3}
+  .tech{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:11px;margin-top:14px}
+  .tech .pic{width:38px;height:38px;border-radius:50%;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+  .tech .pic svg{width:20px;height:20px}
+  .tech .nm{font-size:11.5px;font-weight:700}.tech .rl{font-size:10px;color:var(--muted)}
+  .tech .call{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff}
+  .tech .call svg{width:15px;height:15px}
+
+  /* overlay screens */
+  .overlay{flex:1;background:rgba(26,24,18,.62);display:flex;align-items:center;justify-content:center;padding:26px}
+  .modal{background:#fff;border-radius:20px;padding:26px 22px;text-align:center;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .modal .check{width:60px;height:60px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .modal .check svg{width:30px;height:30px;color:#fff}
+  .modal h3{font-family:'Alice',serif;font-size:18px;font-weight:400;margin-bottom:7px}
+  .modal p{font-size:10.5px;color:var(--muted);line-height:1.6}
+
+  .confirm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+  .confirm .check{width:72px;height:72px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .confirm .check svg{width:36px;height:36px;color:#fff}
+  .confirm h3{font-family:'Alice',serif;font-size:21px;font-weight:400;margin-bottom:8px}
+  .confirm p{font-size:11px;color:var(--muted);line-height:1.6;max-width:185px}
+  .csum{margin-top:20px;width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:left;background:var(--paper)}
+  .csum .crow{display:flex;justify-content:space-between;font-size:11px;padding:5px 0}
+  .csum .crow .k{color:var(--muted)}.csum .crow .v{font-weight:600}
+
+  /* calendar */
+  .cal-title{font-family:'Alice',serif;text-align:center;font-size:14px;margin:2px 0 10px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal .dow{font-size:9px;color:var(--muted);font-weight:700;padding-bottom:3px}
+  .cal .d{font-size:10.5px;padding:6px 0;border-radius:8px;color:#444}
+  .cal .d.sel{background:var(--gold);color:#fff;font-weight:700}
+  .cal .d.dim{color:#cdc8bb}
+  .slots{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .slot{font-size:10.5px;border:1px solid var(--line);border-radius:18px;padding:6px 12px;color:#4a463c}
+  .slot.on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
+  .slots-h{font-size:10px;font-weight:700;color:var(--muted);margin:15px 0 2px;letter-spacing:.04em;text-transform:uppercase}
+
+  /* feedback */
+  .fb{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 22px;text-align:center}
+  .fb h3{font-family:'Alice',serif;font-size:19px;font-weight:400;margin-bottom:7px}
+  .fb p{font-size:10.5px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+  .stars{display:flex;gap:8px;margin-bottom:20px}
+  .stars svg{width:28px;height:28px;color:var(--gold)}
+  .stars svg.off{color:#e3ddcd}
+  .fbbox{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:10.5px;color:#b6b1a3;text-align:left;min-height:70px;background:var(--paper)}
+
+  /* splash / welcome */
+  .splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px;text-align:center;background:linear-gradient(160deg,#84794f,#6d6342);color:#fff}
+  .splash .mark{font-family:'Alice',serif;font-size:13px;letter-spacing:.5em;text-transform:uppercase;opacity:.75;margin-bottom:16px}
+  .splash h2{font-family:'Alice',serif;font-size:27px;font-weight:400;line-height:1.15;margin-bottom:13px}
+  .splash .ln{font-size:10.5px;line-height:1.7;opacity:.85;max-width:180px;margin-bottom:26px}
+  .splash .emg{border:1px solid rgba(255,255,255,.4);border-radius:22px;padding:8px 18px;font-size:11.5px;font-weight:600}
+  .splash .dots3{display:flex;gap:6px;margin-top:26px}
+  .splash .dots3 i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5)}
+  .splash .dots3 i.a{background:#fff;width:18px;border-radius:4px}
+  .wbtn{background:#fff;color:var(--gold-deep);border-radius:22px;padding:11px;text-align:center;font-weight:700;font-size:12px;width:100%}
+
+  .nav{display:flex;justify-content:space-around;align-items:center;padding:10px 8px 13px;border-top:1px solid var(--line);background:var(--white);flex:0 0 auto}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8.5px;color:var(--muted)}
+  .nav div.on{color:var(--gold)}
+  .nav svg{width:17px;height:17px}
+
+  /* Bespoke Living wordmark + brand pattern */
+  .wordmark{text-align:center;line-height:1}
+  .wordmark .top{font-family:'Open Sans',sans-serif;font-weight:700;letter-spacing:.1em;font-size:24px}
+  .wordmark .be{color:#141414}.wordmark .spoke{color:var(--gold)}
+  .wordmark .living{font-family:'Open Sans',sans-serif;color:var(--gold);letter-spacing:.6em;font-size:11px;font-weight:600;margin-top:6px;padding-left:.6em}
+  .wordmark.light .be{color:#fff}.wordmark.light .spoke,.wordmark.light .living{color:#F0E8D2}
+  .wm-mini{font-family:'Open Sans',sans-serif;font-size:9.5px;letter-spacing:.34em;color:#F2EAD4;font-weight:700;text-align:center;margin-bottom:9px;opacity:.92}
+  .patbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .body.pat{background:var(--cream)}
+  .body.pat .ghead,.body.pat .scroll,.body.pat .confirm,.body.pat .nav,.body.pat .cta{position:relative;z-index:1}
+  .screenpat{flex:1;position:relative;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 28px}
+  .centerwrap{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+  .brandtag{font-size:11px;color:#6a6557;line-height:1.7;letter-spacing:.03em;max-width:190px}
+  .emgpill{border:1px solid var(--gold);color:var(--gold-deep);border-radius:22px;padding:8px 20px;font-size:11.5px;font-weight:700;letter-spacing:.05em}
+  .pillbtn{background:var(--navy);color:#fff;border-radius:22px;padding:11px 32px;font-weight:700;font-size:12.5px}
+  .dotsrow{display:flex;gap:6px}.dotsrow i{width:6px;height:6px;border-radius:50%;background:#ddd5c0}.dotsrow i.a{background:var(--gold);width:18px;border-radius:4px}
+
+  .foot{margin-top:64px;border-top:1px solid #D8D2C4;padding-top:16px;font-size:10.5px;color:#8a8576}
+  @media(max-width:760px){.row{flex-direction:column;gap:16px}.row-label{flex:auto}}
+</style>
+
+<div class="wrap">
+  <div class="board-head">
+    <div class="eyebrow">Bespoke Living · Bespoke Property Management</div>
+    <h1>Home Services App <span>· full flow rebrand</span></h1>
+    <div class="note"><b>Every service has its own complete flow, laid out as a row so it can be walked through step by step.</b>
+      Onboarding (sign up, log in) is shared at the top. Each service row then runs menu, detail, schedule, address, review, payment, confirmation, status and feedback, with that service's icon, name and Scope. Skin only:
+      gold and white palette, gold CTAs, the BESPOKE LIVING wordmark, the flowing line pattern on payment and confirmation, Alice display and Open Sans body. Fully editable: open in any browser or text editor. Scroll each row sideways to follow a service end to end.</div>
+    <div class="swatches">
+      <span class="sw"><i style="background:#7F7552"></i>Gold #7F7552</span>
+      <span class="sw"><i style="background:#1A1A1A"></i>Jet Black</span>
+      <span class="sw"><i style="background:#FFFFFF"></i>White</span>
+      <span class="sw"><i style="background:#8BB385"></i>Sage</span>
+      <span class="sw"><i style="background:#FDE3E4"></i>Blush</span>
+    </div>
+  </div>
+  <div id="board"></div>
+  <div class="foot">CONFIDENTIAL · Strive Services Group / Bespoke Living. Internal working visual, not for external distribution.</div>
+</div>
+
+<script>
+const I={
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+ tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+ cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ mappin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+ cleaning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V7a2 2 0 0 1 2-2h1V3h3v2"/><path d="M9 11h7v8a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M16 7h2l1 3"/></svg>',
+ deepclean:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.3 11a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M5 8l1-3h12l1 3"/><path d="M10 12v5M14 12v5"/></svg>',
+ specialist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 .5-3.8 3.4 1.2 5L12 19l-4.6 2.9 1.2-5L4.8 8.5 10 8z"/></svg>',
+ marble:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/><path d="M14 13l1.5 1.5M16 11l1 1"/></svg>',
+ upholstery:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"/><path d="M3 12a2 2 0 0 1 2 2v3h14v-3a2 2 0 0 1 2-2 2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M6 17v1.5M18 17v1.5"/></svg>',
+ balcony:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10h16v11"/><path d="M4 14h16M8 10v11M12 10v11M16 10v11"/><path d="M7 6l5-3 5 3"/></svg>',
+ contracts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+ plumbing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2 3-4 5-4 8a4 4 0 0 0 8 0c0-3-2-5-4-8z"/></svg>',
+ electrical:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+ handyman:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a3 3 0 0 0-4 4l-7 7 2.7 2.7 7-7a3 3 0 0 0 4-4l-2 2-1.4-.6-.6-1.4z"/><path d="M16 16l4 4"/></svg>',
+ carpentry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 7L4 14v6h6l7-7"/></svg>',
+ painting:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="6" rx="1"/><path d="M16 7h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7"/><path d="M11 13v3a2 2 0 0 0 2 2 2 2 0 0 1 2 2M12 21h2"/></svg>',
+ callout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 11l2 2 3-3"/><path d="M9 16h6"/></svg>',
+ ac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="8" rx="2"/><path d="M6 10h6"/><path d="M7 17c0 1 1 1.5 1.5 2M12 17c0 1.2 1 1.7 1.5 2.4M17 17c0 1 1 1.5 1.5 2"/></svg>',
+ acreplace:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="8" rx="2"/><path d="M6 11h6"/><path d="M8 19l-2-2 2-2M16 17l2 2-2 2M6 17h12"/></svg>',
+ amc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8-8 11-4.5-3-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>'
+};
+
+const SERVICES={
+ standardclean:{cat:'Home Cleaning',name:'Standard Clean',icon:'cleaning',price:'From AED 120',
+  about:'Routine cleaning to keep your home fresh and tidy. Living areas, kitchen and bathrooms covered to a consistent, reliable standard.',
+  scope:['Dusting and wiping of surfaces','Floor vacuuming and mopping','Kitchen worktops, sink and appliance exteriors','Bathroom cleaning and sanitising','Mirror and glass surface cleaning','Bin emptying and bed making']},
+ deepclean:{cat:'Home Cleaning',name:'Deep Clean',icon:'deepclean',price:'From AED 350',
+  about:'A thorough, top-to-bottom clean that reaches the areas a routine visit does not. Best for a seasonal refresh or pre-occupancy.',
+  scope:['Everything in a standard clean, in detail','Limescale removal from taps and glass','Cabinet and appliance interiors on request','Skirting boards, door frames and switches','Detailed bathroom descaling and grout','Edge and high-touch point cleaning']},
+ specialist:{cat:'Home Cleaning',name:'Specialist Cleaning',icon:'specialist',price:'On quotation',
+  about:'Targeted cleaning for specific surfaces and one-off needs outside a standard visit. Specialist equipment and products for each material.',
+  scope:['Post-construction and renovation cleaning','Move-in and move-out cleaning','Carpet and rug shampooing','Curtain and blind cleaning','Stain and odour treatment','Detailed sanitising of high-touch areas']},
+ marble:{cat:'Home Cleaning',name:'Marble Polish',icon:'marble',price:'On quotation',
+  about:'Restore the shine to marble and natural stone. We grind, hone and polish to lift dullness, scratches and stains for a smooth, reflective finish.',
+  scope:['Diamond grinding of worn surfaces','Honing to remove scratches and etching','Crystallisation and polishing','Stain and watermark treatment','Sealing for ongoing protection','Dust-controlled, contained working']},
+ upholstery:{cat:'Home Cleaning',name:'Upholstery Cleaning',icon:'upholstery',price:'From AED 180',
+  about:'Deep cleaning for sofas, chairs and soft furnishings. Fabric-safe methods lift dirt, stains and odours without over-wetting.',
+  scope:['Fabric assessment and patch testing','Vacuuming and pre-treatment','Deep extraction cleaning','Stain and spot treatment','Odour neutralising','Fabric-safe drying and detailing']},
+ balcony:{cat:'Home Cleaning',name:'Balcony Cleaning',icon:'balcony',price:'From AED 150',
+  about:'A focused clean for balconies and terraces. We clear, wash and detail the space so your outdoor area is ready to enjoy.',
+  scope:['Sweeping and debris clearance','Floor washing and scrubbing','Railing and balustrade cleaning','Glass panel and screen cleaning','Drain and corner clearing','Final rinse and finish']},
+ cleaningcontracts:{cat:'Home Cleaning',name:'Cleaning Contracts',icon:'contracts',price:'On quotation',
+  about:'A recurring cleaning plan tailored to your home and schedule. Choose a frequency and term for a fixed, reliable plan.',
+  scope:['Weekly, fortnightly or monthly visits','One, three or six month terms','Consistent cleaning team where possible','Standard or deep clean scope per visit','Priority booking and rescheduling','Single agreed contract price']},
+
+ plumbing:{cat:'Home Maintenance',name:'Plumbing',icon:'plumbing',price:'From AED 150',
+  about:'Book a qualified plumber for repairs, installations and leak fixes. Technicians arrive with the tools and parts to resolve most issues in one visit.',
+  scope:['Tap, mixer and shower fitting repair','Leak detection and pipe repairs','Toilet, cistern and flush fixes','Sink, basin and drain unblocking','Water heater checks and minor repairs','Installation of supplied fittings']},
+ electrical:{cat:'Home Maintenance',name:'Electrical',icon:'electrical',price:'From AED 150',
+  about:'Book a certified electrician for safe repairs, fittings and installations. All work is carried out to safety standards.',
+  scope:['Fault finding and power issue diagnosis','Switch and socket repair or replacement','Installation of supplied fixtures and fans','Tripping and circuit breaker checks','Wiring inspection and minor repairs','Safe testing and handover']},
+ handyman:{cat:'Home Maintenance',name:'Handyman',icon:'handyman',price:'From AED 120',
+  about:'A multi-skilled handyman for the small jobs that keep your home in order. One technician covers a range of tasks in a single booking.',
+  scope:['Wall mounting for TVs, shelves and mirrors','Curtain rail and blind fitting','Furniture assembly and adjustment','Door, hinge and handle repairs','Picture and fixture hanging','Minor sealant application']},
+ carpentry:{cat:'Home Maintenance',name:'Carpentry',icon:'carpentry',price:'On quotation',
+  about:'Skilled carpentry for repairs, fittings and bespoke woodwork, using the right materials for a lasting finish.',
+  scope:['Door easing, alignment and lock fitting','Wardrobe and cabinet repairs','Shelving design and installation','Skirting, trim and moulding work','Wooden flooring repairs','Custom storage solutions']},
+ painting:{cat:'Home Maintenance',name:'Painting',icon:'painting',price:'On quotation',
+  about:'Professional interior painting for rooms, walls and feature areas. Surfaces are prepared properly for a clean, even finish.',
+  scope:['Interior wall and ceiling painting','Surface preparation, filling and sanding','Priming and undercoating','Feature wall and accent finishes','Touch-up and patch painting','Furniture protection and clearance']},
+ maintcallout:{cat:'Home Maintenance',name:'Maintenance Callout',icon:'callout',price:'From AED 99',
+  about:'Not sure what the problem is? A technician will inspect, diagnose and advise on the right fix before you commit to a full repair.',
+  scope:['On-site inspection and fault diagnosis','Assessment of the reported issue','Minor adjustments where possible','Identification of parts or follow-up work','Summary of findings and next steps','Quotation for recommended repairs']},
+
+ acreplace:{cat:'AC Service',name:'A/C Replacement & Installation',icon:'acreplace',price:'On quotation',
+  about:'Supply, replacement and installation of air conditioning units. We assess the space, recommend the right capacity and install safely.',
+  scope:['Site assessment and capacity advice','Removal and disposal of the old unit','Supply and installation of the new unit','Mounting, bracketing and pipe connection','Electrical connection and testing','Refrigerant charging and commissioning']},
+ actech:{cat:'AC Service',name:'A/C Technician Callout',icon:'ac',price:'From AED 130',
+  about:'Book an AC technician for servicing, repairs and performance checks. Common spares are carried for first-visit fixes.',
+  scope:['Cooling performance and fault diagnosis','Filter cleaning or replacement','Gas pressure check and top-up','Coil and drainage cleaning','Thermostat and control testing','Minor part repair or replacement']},
+ amc:{cat:'AC Service',name:'AMC Contract',icon:'amc',price:'On quotation',
+  about:'An Annual Maintenance Contract that keeps your air conditioning serviced and reliable all year, with priority response on a single plan.',
+  scope:['Scheduled preventive maintenance visits','Filter cleaning and replacement','Gas pressure checks and top-up','Coil and drainage cleaning','Priority callout response','Reduced rates on parts and repairs']}
+};
+
+const MENUS={
+ cleaning:{title:'Home Cleaning',sub:'Select a cleaning service',
+   tiles:[['cleaning','Standard Clean','standardclean'],['deepclean','Deep Clean','deepclean'],['specialist','Specialist Cleaning','specialist'],['marble','Marble Polish','marble'],['upholstery','Upholstery Cleaning','upholstery'],['balcony','Balcony Cleaning','balcony'],['contracts','Cleaning Contracts','cleaningcontracts']]},
+ maintenance:{title:'Home Maintenance',sub:'Select a maintenance service',
+   tiles:[['plumbing','Plumbing','plumbing'],['electrical','Electrical','electrical'],['handyman','Handyman','handyman'],['carpentry','Carpentry','carpentry'],['painting','Painting','painting'],['callout','Maintenance Callout','maintcallout']]},
+ ac:{title:'AC Service',sub:'Select an AC service',
+   tiles:[['acreplace','A/C Replacement & Installation','acreplace'],['ac','A/C Technician Callout','actech'],['amc','AMC Contract','amc']]}
+};
+
+const cap='<div class="cap"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>';
+const nav=on=>`<div class="nav"><div class="${on=='home'?'on':''}">${I.home}<span>Home</span></div><div class="${on=='book'?'on':''}">${I.cal}<span>Bookings</span></div><div>${I.phone}<span>Call Us</span></div><div>${I.user}<span>Profile</span></div></div>`;
+const phone=(inner,label,pat)=>`<div><div class="frame-cap">${label}</div><div class="phone">${cap}<div class="body${pat?' pat':''}">${inner}</div></div></div>`;
+const head=(t,s)=>`<div class="ghead"><div class="back">${I.back}<span>${t}</span></div>${s?`<div class="sub">${s}</div>`:''}</div>`;
+
+/* Bespoke Living wordmark + flowing brand pattern */
+const wm=light=>`<div class="wordmark ${light?'light':''}"><div class="top"><span class="be">BE</span><span class="spoke">SPOKE</span></div><div class="living">LIVING</div></div>`;
+function flowPattern(){const W=262,H=636,N=54;let p='';
+ for(let i=0;i<N;i++){const y0=-70+i*(H+140)/N,amp=18+(i%6)*7,ph=i*0.6,drift=0.11+(i%4)*0.03;
+   let d=`M -30 ${y0.toFixed(1)}`;
+   for(let x=-30;x<=W+30;x+=18){const y=y0+Math.sin(x/64+ph)*amp+Math.sin(x/150+ph*0.5)*amp*0.6+x*drift;d+=` L ${x.toFixed(0)} ${y.toFixed(1)}`;}
+   p+=`<path d="${d}" fill="none" stroke="#B59C63" stroke-width="0.55" opacity="${(0.30+(i%5)*0.05).toFixed(2)}"/>`;}
+ return `<svg class="patbg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${p}</svg>`;}
+const PATTERN=flowPattern();
+
+/* ---- onboarding ---- */
+const splash=()=>phone(`<div class="screenpat">${PATTERN}<div class="centerwrap">${wm()}<div class="brandtag">Premium home services for your residence, on demand.</div><div class="emgpill">800 BESPOKE</div></div></div>`,'Splash');
+const welcome=()=>phone(`<div class="screenpat">${PATTERN}<div class="centerwrap">${wm()}<div class="brandtag">Book trusted housekeeping, maintenance and AC services in a few taps.</div><div class="dotsrow"><i></i><i class="a"></i><i></i></div><div class="pillbtn">Get Started</div></div></div>`,'Welcome');
+const signup=()=>phone(`${head('Create Account')}<div class="scroll"><div class="formtitle">Create your account</div><div class="formsub">Join Bespoke Living to book and manage your home services.</div>
+   <div class="field"><label>Full name</label><div class="input">${I.user}<span>Jaiena Mistry</span></div></div>
+   <div class="field"><label>Mobile number</label><div class="input">${I.phone}<span>+971 50 000 0000</span></div></div>
+   <div class="field"><label>Email</label><div class="input">${I.mail}<span>you@email.com</span></div></div>
+   <div class="field"><label>Password</label><div class="input">${I.lock}<span>••••••••</span></div></div>
+   <div class="altline">Already registered? <b>Log in</b></div></div><div class="cta">Create Account</div>`,'Sign up');
+const login=()=>phone(`${head('Log In')}<div class="scroll"><div class="formtitle">Welcome back</div><div class="formsub">Log in to continue booking your home services.</div>
+   <div class="field"><label>Mobile or email</label><div class="input">${I.mail}<span>you@email.com</span></div></div>
+   <div class="field"><label>Password</label><div class="input">${I.lock}<span>••••••••</span></div></div>
+   <div class="altline" style="text-align:right;margin-top:4px"><b>Forgot password?</b></div>
+   <div class="altline">New here? <b>Create an account</b></div></div><div class="cta">Log In</div>`,'Log in');
+const otp=()=>phone(`${head('Verify')}<div class="scroll"><div class="formtitle">Verify your number</div><div class="formsub">Enter the 4-digit code sent to +971 50 000 0000.</div>
+   <div class="otp"><i class="f">8</i><i>2</i><i>1</i><i>7</i></div>
+   <div class="altline" style="margin-top:18px">Didn't get a code? <b>Resend</b></div></div><div class="cta">Verify</div>`,'Verify (OTP)');
+const home=()=>{const rows=[['cleaning','Home Cleaning',0],['handyman','Home Maintenance',1],['ac','AC Service',0],['painting','Renovation',0]];
+ return phone(`<div class="ghead greet"><div class="wm-mini">BESPOKE LIVING</div><div class="avatar">${I.user}</div><div class="hi">Hello, Welcome Back</div><div class="name">Jaiena</div></div><div class="scroll">${rows.map(r=>`<div class="shortcut ${r[2]?'on':''}"><div class="ic">${I[r[0]]}</div><div class="lbl">${r[1]}</div><div class="chev">${I.chev}</div></div>`).join('')}</div>${nav('home')}`,'Home');};
+
+/* ---- booking ---- */
+const menu=(key,sel)=>{const m=MENUS[key];return phone(`${head(m.title,m.sub)}<div class="scroll"><div class="grid">${m.tiles.map(t=>`<div class="tile ${t[2]==sel?'on':''}"><div class="tic">${I[t[0]]}</div><div class="tlbl">${t[1]}</div></div>`).join('')}</div></div>${nav()}`,`${m.title} · menu`);};
+const detail=key=>{const s=SERVICES[key];return phone(`${head(s.name,'Fixed scope, confirmed before work begins')}<div class="scroll"><div class="card"><div class="sec-h">About this service</div><div class="about">${s.about}</div></div><div class="card"><div class="sec-h">Scope</div><ul class="scope">${s.scope.map(x=>`<li>${I.tick}<span>${x}</span></li>`).join('')}</ul></div><div class="price"><span class="k">Price</span><span class="pill">${s.price}</span></div></div><div class="cta">Continue</div>`,`${s.name}`);};
+const options=s=>phone(`${head('Options','Tell us about your home')}<div class="scroll">
+   <div class="opt-h">Bedrooms</div>
+   <div class="stepper"><button>−</button><span class="sv">2 Bedrooms</span><button>+</button></div>
+ </div><div class="cta">Continue</div>`,'Options');
+const schedule=s=>{let d='';['M','T','W','T','F','S','S'].forEach(x=>d+=`<div class="dow">${x}</div>`);for(let i=0;i<3;i++)d+=`<div class="d dim">${28+i}</div>`;for(let n=1;n<=28;n++)d+=`<div class="d ${n==17?'sel':''}">${n}</div>`;
+ return phone(`${head('Schedule Visit',`Book your ${s.name}`)}<div class="scroll"><div class="cal-title">June 2026</div><div class="cal">${d}</div><div class="slots-h">Available time slots</div><div class="slots">${['09:00','11:00','13:00','15:00','17:00','19:00'].map((t,i)=>`<div class="slot ${i==2?'on':''}">${t}</div>`).join('')}</div></div><div class="cta">Continue</div>`,'Date & time');};
+const address=s=>phone(`${head('Service Address','Where should we come?')}<div class="scroll"><div class="map"><span class="pin">${I.mappin}</span></div>
+   <div class="addr-card"><div class="ic">${I.mappin}</div><div><div class="t">Home</div><div class="d">Apt 1204, Burj Vista Tower 1, Downtown Dubai</div></div></div>
+   <div class="altline" style="margin-top:14px"><b>+ Add a new address</b></div></div><div class="cta">Confirm Address</div>`,'Address');
+const review=s=>phone(`${head('Review Booking','Check the details before paying')}<div class="scroll">
+   <div class="srow"><span class="k">Service</span><span class="v">${s.name}</span></div>
+   <div class="srow"><span class="k">Date & time</span><span class="v">17/06/2026 · 13:00</span></div>
+   <div class="srow"><span class="k">Address</span><span class="v">Burj Vista Tower 1</span></div>
+   <div class="srow"><span class="k">Service fee</span><span class="v">${s.price}</span></div>
+   <div class="srow"><span class="k">VAT (5%)</span><span class="v">As applicable</span></div>
+   <div class="total"><span class="k">Total</span><span class="v">${s.price}</span></div></div><div class="cta">Proceed to Payment</div>`,'Review');
+const payment=s=>phone(`${PATTERN}${head('Payment','Complete your payment')}<div class="scroll">
+   <div class="pm on"><div class="ic">${I.link}</div><div class="t">Amazon Payment Link</div><div class="r"></div></div>
+   <div class="paynote">You will be redirected to a secure Amazon payment link to complete your booking.</div>
+   <div class="total"><span class="k">Total due</span><span class="v">${s.price}</span></div></div><div class="cta">Pay with Amazon Payment Link</div>`,'Payment',true);
+const submitted=s=>phone(`<div class="overlay"><div class="modal"><div class="check">${I.check}</div><h3>Request received</h3><p>We are confirming your booking and assigning a service team. This takes just a moment.</p></div></div>`,'Request submitted');
+const confirmed=s=>phone(`${PATTERN}<div class="confirm"><div class="check">${I.check}</div><h3>Booking Confirmed</h3><p>Your service is scheduled. We will send a reminder before the visit.</p><div class="csum"><div class="crow"><span class="k">Service</span><span class="v">${s.name}</span></div><div class="crow"><span class="k">Date</span><span class="v">17/06/2026</span></div><div class="crow"><span class="k">Time</span><span class="v">13:00</span></div><div class="crow"><span class="k">Reference</span><span class="v">BL-48217</span></div></div></div>${nav('book')}`,'Confirmation',true);
+const status=s=>phone(`${head('Booking Status',`${s.name} · BL-48217`)}<div class="scroll"><div class="track">
+   <div class="tstep done"><div class="dot">${I.check}</div><div><div class="tl">Requested</div><div class="ts">17/06/2026 · 09:12</div></div></div>
+   <div class="tstep done"><div class="dot">${I.check}</div><div><div class="tl">Team assigned</div><div class="ts">Reza M. and team</div></div></div>
+   <div class="tstep now"><div class="dot"></div><div><div class="tl">On the way</div><div class="ts">Arriving by 12:50</div></div></div>
+   <div class="tstep pending"><div class="dot"></div><div><div class="tl">In progress</div><div class="ts">Service underway</div></div></div>
+   <div class="tstep pending"><div class="dot"></div><div><div class="tl">Completed</div><div class="ts">Awaiting</div></div></div></div>
+   <div class="tech"><div class="pic">${I.user}</div><div><div class="nm">Reza M.</div><div class="rl">Service Team Lead</div></div><div class="call">${I.phone}</div></div></div>${nav('book')}`,'Booking status');
+const feedback=s=>phone(`${head('Feedback')}<div class="fb"><h3>How was your service?</h3><p>Your rating helps us keep standards high.</p><div class="stars">${[1,1,1,1,0].map(f=>`<span class="${f?'':'off'}">${I.star}</span>`).join('')}</div><div class="fbbox">Tell us about your experience (optional)…</div></div><div class="cta">Submit Feedback</div>`,'Feedback');
+
+/* ---- assemble: one full flow per service ---- */
+function row(t,d,frames){return `<div class="row"><div class="row-label"><div class="t">${t}</div><div class="d">${d}</div></div><div class="frames">${frames.join('')}</div></div>`;}
+function part(h,t,inner){return `<div class="part"><div class="part-h">${h}</div><div class="part-t">${t}</div>${inner}</div>`;}
+
+// full per-service journey (menu -> detail -> [bedrooms] -> schedule -> address -> review -> payment -> submitted -> confirmed -> status -> feedback)
+function flow(catKey,key){const s=SERVICES[key];const f=[menu(catKey,key),detail(key)];
+  if(catKey==='cleaning')f.push(options(s));
+  f.push(schedule(s),address(s),review(s),payment(s),submitted(s),confirmed(s),status(s),feedback(s));
+  return f;}
+
+const GROUPS=[
+ {h:'Part B',t:'Home Cleaning · service flows',cat:'cleaning',keys:['standardclean','deepclean','specialist','marble','upholstery','balcony','cleaningcontracts']},
+ {h:'Part C',t:'Home Maintenance · service flows',cat:'maintenance',keys:['plumbing','electrical','handyman','carpentry','painting','maintcallout']},
+ {h:'Part D',t:'AC Service · service flows',cat:'ac',keys:['acreplace','actech','amc']}
+];
+
+let html = part('Part A','Onboarding & Account',
+   row('Get In','Shared across every service: launch, welcome, then create an account or log in.',
+     [splash(),welcome(),signup(),login(),home()]));
+
+GROUPS.forEach(g=>{
+  const rows = g.keys.map(k=>row(SERVICES[k].name, 'Full booking flow, step by step.', flow(g.cat,k))).join('');
+  html += part(g.h, g.t, rows);
+});
+
+document.getElementById('board').innerHTML = html;
+</script>
